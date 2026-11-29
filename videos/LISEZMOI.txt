@@ -1,0 +1,3 @@
+Déposez ici vos vidéos de démonstration (format MP4 conseillé, 1920x1080, moins de 50 Mo si possible).
+Puis indiquez le nom du fichier dans donnees.js, champ "video" du projet concerné, ex. : video: "videos/ma-demo.mp4"
+Vous pouvez aussi mettre un lien YouTube ou Vimeo : video: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
