@@ -592,3 +592,18 @@ header{z-index:13}
 /* maquettes et lecteur vidéo : restent sombres dans les deux modes */
 .stage,.vm-box{--bg:#0b0d12;--ink:#f3efe6;--mut:#a39f94;--acc:#4f8cff;--bg-rgb:11,13,18;--ink-rgb:243,239,230;--acc-rgb:79,140,255;--line:rgba(243,239,230,.14);--card:rgba(243,239,230,.045);color:var(--ink)}
 .stage{background:radial-gradient(ellipse at 28% 18%,rgba(79,140,255,.16),transparent 60%),#0d1017}
+
+/* ===== Page unique : défilement ===== */
+html{height:auto;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{height:auto;overflow-x:hidden;overflow-y:auto}
+body.introing,body.vm-open{overflow:hidden}
+[hidden]{display:none!important}
+.slide{position:relative;inset:auto;min-height:100vh;min-height:100svh;opacity:1;visibility:visible;transform:none;transition:none;overflow:visible;z-index:3;padding:96px clamp(22px,7vw,110px) 72px}
+.slide.before{transform:none}
+body.vm-open .slide{overflow:visible}
+header{transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(var(--bg-rgb),.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+.menu a{transition:color .25s}
+@media(max-width:860px){.slide{padding:84px 20px 56px}}
+body.away #av{pointer-events:none}
