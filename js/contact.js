@@ -23,6 +23,8 @@ try{
   if(q)boxes.forEach(b=>{if(b.dataset.k===q)b.checked=true});
 }catch(e){}
 
+document.addEventListener('click',e=>{const a=e.target.closest('[data-service]');if(!a)return;boxes.forEach(b=>{b.checked=b.dataset.k===a.dataset.service});boxes[0]&&boxes[0].dispatchEvent(new Event('change',{bubbles:true}))});
+
 /* barre de progression : 4 étapes (service, nom, e-mail, message) */
 function progress(){
   const n=[boxes.some(b=>b.checked),name.value.trim().length>1,re.test(mail.value.trim()),msg.value.trim().length>=10].filter(Boolean).length;
